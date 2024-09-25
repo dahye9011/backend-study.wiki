@@ -29,16 +29,6 @@
 @NoArgsConstructor(access = AccessLevel.PROTECTED) => 매개변수 입력받지 않는 기본 생성자 자동으로 생성 (기본 생성자 외부에서 호출 못하도록 PROTECTED)
 @AllArgsConstructor => 모든 매개변수 입력받는 private 생성자 하나를 자동으로 생성 (@Builder 사용 시, 안 쓰는 게 나을 듯)
 
-
-
-> 어노테이션 왜 사용해야 하냐면 @Entity랑 @Builder 동시에 사용하기 때문에
-@Entity => 매개변수 없는 기본 생성자 필요
-@Builder => 매개변수 있는 생성자를 사용
-근데 어노테이션 두 개를 동시에 사용하면 생성자 충돌할 수 있음
-=> 생성자 어노테이션 사용해서 entity, builder 생성자 직접 지정!
-
-
-
 > 클래스 레벨에서 @Builder, @NoArgsConstructor 함께 쓰면 오류 발생한다는데... => 이 오류를 해결하려고 @AllArgsConstructor를 씀, 근데 얘는 인스턴스 멤버 선언 순서에 영향을 받으니까 변수의 순서를 바꾸면 생성자 입력 값 순서도 바뀜 => @AllArgsConstructor 쓰지 말고 생성자에 @Builder를 쓰자
 
 ***
