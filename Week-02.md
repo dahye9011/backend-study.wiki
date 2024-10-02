@@ -105,3 +105,12 @@
 
 * Validator 
 > Validator 인터페이스 구현하는 클래스 생성해서 스프링 빈으로 등록! => 조금 더 복잡한 로직으로 유효성 검증 가능 근데 클래스 따로 정의해서 테스트, 유지보수 어려움 (=> @Component로 Validator 클래스 빈으로 등록해서 서비스나 컨트롤러에서 사용 가능)
+
+## ERD (Entity Relationship Diagram)
+* DB 구조를 나타낸 다이어그램 (DB의 테이블을 엔티티로 표현)
+* 모든 엔티티는 하나 이상의 식별자 가져야 함
+* 카디널리티로 두 엔티티 사이의 대응 관계 표시
+* [ERD 설계](https://www.erdcloud.com/d/BtJ3uAQesx9xDmHQg)
+
+
+> UML이랑 뭐가 다름? => ERD는 엔티티 간의 관계 정의하고 엔티티의 속성을 나타냄, UML은 객체 지향 설계를 기반으로 클래스 간의 관계를 나타냄!
