@@ -1,3 +1,32 @@
+## Bean
+* 스프링 컨테이너가 관리하는 자바 객체 => 스프링에 의해 생성, 라이프 사이클 수행, 의존성 주입! (개발자가 아니라 스프링이 제어하는 객체!!)
+* 왜 사용하냐면 의존 관계 관리하기 위해서 (<- 객체가 의존 관계 등록할 때 스프링 컨테이너에서 해당하는 빈을 찾고, 그 빈과 의존성 만듦)
+* 스프링 컨테이너에 등록 방법 => xml에 직접 등록/@Bean, @Configuration 어노테이션 사용/@Component(@Controller, @Service, @Repository <- 내부에 @Component 가지고 있음) 어노테이션 사용 (스프링이 애플리케이션 시작할 때 이런 어노테이션 붙은 클래스 찾아서 스프링 컨테이너에 빈으로 등록)
+
+
+## 의존성 주입 (Dependency Injection)
+* New 키워드로 객체 직접 생성X, 외부에서 생성해서 사용하려는 객체에 주입 (=> 의존성 ↓)
+* 스프링이 @Configuration 클래스에서 @Bean 만나면 객체 생성!
+* 생성자 주입 => 생성자 주입받을 객체가 빈으로 등록되어 있다면 @Autowired 생략 O
+* 세터 주입 => Setter 메소드에 @Autowired
+* 필드 주입 => 필드에 @Autowired 붙여주면 자동으로 의존성 주입
+
+> Controller
+<img width="763" alt="controller" src="https://github.com/user-attachments/assets/0184d3b0-490a-4929-b779-c89662d50ad2">
+
+> Service
+<img width="763" alt="Service" src="https://github.com/user-attachments/assets/3601e21c-ebf2-43fb-94ee-7aa056a43667">
+
+* @RestController => 스프링이 LibraryController를 컨트롤러로 인식
+* @Service => 스프링이 LibraryService 클래스를 서비스 계층의 빈으로 자동 등록
+* 컨트롤러에서 private final LibraryService libraryService; => 사용할 객체를 추가 (생성자 주석 처리한 이유는 @RequiredArgsConstructor가 final 필드 생성자 자동 생성해서 주입)
+* @Bean 안 썼는데 왜 제대로 동작하지? => 스프링 컴포넌트 스캔으로 @Service 자동으로 빈 등록!!
+* => 스프링이 LibraryService를 빈으로 만들고 LibraryController에 의존성 주입!! 
+
+> 컴포넌트 스캔 => @Component 가진 모든 대상 가져와서 빈에 등록하기 위해 찾음 (@Controller, @Service, @Repository는 @Component 상속받음!)
+
+> 의존성 주입 방법 중에 생성자 주입이 왜 권장되는지
+
 ## ORM (Object Relational Mapping)
 * 객체의 필드와 데이터베이스의 데이터 매핑
 * 내가 코드로 생성한 객체가 DB 테이블이랑 연결
