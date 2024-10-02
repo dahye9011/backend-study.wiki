@@ -9,7 +9,24 @@
 * 스프링이 @Configuration 클래스에서 @Bean 만나면 객체 생성!
 * 생성자 주입 => 생성자 주입받을 객체가 빈으로 등록되어 있다면 @Autowired 생략 O
 * 세터 주입 => Setter 메소드에 @Autowired
+       
+      @RestController
+      public class LibraryController {
+          private LibraryService libraryService;
+    
+    
+          @Autowired
+          public void setLibraryController(LibraryService libraryService) {
+              this.libraryService = libraryService;
+          }
+
 * 필드 주입 => 필드에 @Autowired 붙여주면 자동으로 의존성 주입
+
+       @RestController
+       public class LibraryController {
+           @Autowired
+           private final LibraryService libraryService;
+       }
 
 > Controller
 <img width="763" alt="controller" src="https://github.com/user-attachments/assets/0184d3b0-490a-4929-b779-c89662d50ad2">
