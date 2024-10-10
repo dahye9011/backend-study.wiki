@@ -7,7 +7,6 @@
 ## 의존성 주입 (Dependency Injection)
 * New 키워드로 객체 직접 생성X, 외부에서 생성해서 사용하려는 객체에 주입 (=> 의존성 ↓)
 * 스프링이 @Configuration 클래스에서 @Bean 만나면 객체 생성!
-* 생성자 주입 => 생성자 주입받을 객체가 빈으로 등록되어 있다면 @Autowired 생략 O
 * 세터 주입 => Setter 메소드에 @Autowired
        
       @RestController
@@ -28,6 +27,7 @@
            private final LibraryService libraryService;
        }
 
+* 생성자 주입 => 생성자 주입받을 객체가 빈으로 등록되어 있다면 @Autowired 생략 O
 > Controller
 <img width="763" alt="controller" src="https://github.com/user-attachments/assets/0184d3b0-490a-4929-b779-c89662d50ad2">
 
@@ -42,7 +42,7 @@
 
 > 컴포넌트 스캔 => @Component 가진 모든 대상 가져와서 빈에 등록하기 위해 찾음 (@Controller, @Service, @Repository는 @Component 상속받음!)
 
-> 생성자 주입 방법이 권장되는 이유 => 순환 참조 방지(필드, 세터 주입은 빈 객체를 먼저 생성하고 의존성을 주입해서 빈 객체 생성 시점에는 순환 참조 발생하는지 알 수 없음 근데 생성자 주입은 주입 -> 생성이라 컴파일 시점에 감지 가능),final로 선언해서 수정 X(객체 생성 시점에 빈 객체 초기화해서 null 값 아님 보장 + 초기화된 객체 변경 X), 테스트 코드 작성 쉬움 
+> 생성자 주입 방법이 권장되는 이유 => 순환 참조 방지(필드, 세터 주입은 빈 객체를 먼저 생성하고 의존성을 주입해서 빈 객체 생성 시점에는 순환 참조 발생하는지 알 수 없음 근데 생성자 주입은 주입 -> 생성이라 컴파일 시점에 감지 가능), final로 선언해서 수정 X(객체 생성 시점에 빈 객체 초기화해서 null 값 아님 보장 + 초기화된 객체 변경 X), 테스트 코드 작성 쉬움 
 
 ## ORM (Object Relational Mapping)
 * 객체의 필드와 데이터베이스의 데이터 매핑
