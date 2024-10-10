@@ -3,13 +3,11 @@
 * stateless => 통신 끝나면 상태 정보 유지 X (로그인 성공한 user만 다음 페이지 이동할 수 있도록 구현하려면 매번 로그인 여부 확인하는 request 보내야 함...)
 
 ## Cookie
-* 사이트가 사용하고 있는 서버에서 사용자의 컴퓨터에 저장하는 작은 기록 정보 파일 (HTTP의 일종)
+* 사이트가 사용하고 있는 서버에서 사용자의 컴퓨터에 저장하는 작은 기록 정보 파일
 > 클라이언트가 서버에 요청 보내면 서버가 답할 때 Cookie에 데이터 포함시켜서 보냄 -> Cookie로 설정된 데이터는 HTTP Response Header에 저장되어 클라이언트에게 전송 응답받은 클라이언트는 Cookie의 데이터를 클라이언트의 Cookie에 자체적으로 저장 -> 이후 동일한 서버와 재통신 할 경우, 사용자가 따로 설정하지 않아도 Cookie에 저장한 데이터를 서버에 함께 전송 !! (서버에서 이전 상태 정보 변경해야 한다면 쿠키 업데이트 하여 변경된 쿠키를 헤더에 포함시켜 응답)
 * 클라이언트에서 자바스크립트로 조회할 수 있어 위변조 위험 O => HTTP Only Cookie 설정하면 클라이언트에서 해당 쿠키로 접근할 수 없게 됨 !! (개인 정보 같은 거 브라우저에서 접근하지 못하도록)
-> 쿠키 종류 => Session Cookie(브라우저 종료 시 삭제), Persistent Cookie, Secure Cookie, Third-Party Cookie
-
-
-> 쿠키 기한 명시 안 하면 안 없어지는 거 아님? (쿠키는 key-value로 저장되는데, MaxAge나 Expires 속성 => 만료 기한 설정)
+* 쿠키 종류 => Session Cookie(브라우저 종료 시 삭제), Persistent Cookie(브라우저 종료 후에도 남아 있음), Secure Cookie(HTTPS에서만 사용, 쿠키 정보 암호화되어 전송), Third-Party Cookie(방문한 도메인과 다른 도메인의 쿠키, 주로 광고 추적에 사용)
+> 쿠키 기한 명시 안 하면 session cookie 돼서 브라우저 종료 시 자동으로 삭제 됨 (만료 기한 설정 => 쿠키는 key-value로 저장되는데, MaxAge나 Expires 속성)
 
 ## Session
 * 사용자가 웹 브라우저를 통해 웹 서버에 접속한 시점부터 종료할 때까지 클라이언트의 요청을 유지
@@ -42,3 +40,27 @@
 * JWT는 DB에 저장하는 게 아니라서 DB 리소스가 필요 없음 !!
 
 > 로그인 시, 클라이언트에서 서버로 로그인 정보 POST로 보냄 -> 서버에서 이 정보가 맞는지 검사하고, 유저 정보 올바르고 권한 있으면 인가 => 근데 서버로 요청 보낼 때마다 아이디와 비밀번호 입력해서 로그인 하지는 X => 사용자가 한 번의 로그인만으로 한동안 다시 로그인 하는 일 없이 사용할 수 있도록 Authentication => HTTP 통신 특성 상, 클라이언트가 이전에 로그인 했는지 서버가 기억하지 않음 => 클라이언트가 자신이 조금 전 로그인 했다는 사실 증명할 증서를 같이 보내기 => 증서를 무엇으로 사용하느냐에 따라 세션/JWT !!
+
+## Spring Security
+* 스프링 기반의 애플리케이션 보안(인증, 인가 등) 담당하는 프레임워크
+> 인증(Authentication) => 본인이 누구인지 확인 (로그인) / 인가(Authorizarion) => 인증된 사용자가 특정 리소스에 접근할 권한이 있는지 확인 (권한 부여) 
+* Session/Cookie/JWT 기반 인증
+* 필터 => 클라이언트와 자원 사이에서 요청과 응답 정보를 이용해 다양한 처리 (Spring Security는 다양한 기능을 가진 필터 10개 이상 기본 제공 => Security Filter Chain)
+
+> JWT 기반 인증 과정
+* 1. 사용자가 로그인 정보와 함께 인증 요청 (HTTP Request) 
+* 2. AuthenticationFilter가 요청을 가로채서 UsernamePasswordAuthenticationToken의 인증용 객체 생성 
+* 3. AuthenticationManager의 구현체인 ProviderManager에게 UsernamePasswordToken 객체 전달 
+* 4. AuthenticationManager는 등록된 DaoAuthenticationProvider 조회하여 인증
+* 5. DaoAuthenticationProvider가 UserDetailService 통해 DB에서 사용자 정보 조회
+* 6. UserDetailsService는 DB에서 찾은 사용자 정보로 UserDetails 객체 생성 
+* 7. DaoAuthenticationProvider는 UserDetails 넘겨받고 사용자 정보를 비교 (로그인 시 입력한 비밀번호랑)
+* 8. 인증 완료되면 서버는 JWT 토큰 생성하여 클라이언트에 반환
+* => 클라이언트가 JWT 토큰 저장하고, 이후 요청 시마다 JWT 토큰을 HTTP 헤더에 포함하여 서버에 전달 => 서버는 매 요청마다 JWT 토큰 검증하고, 토큰 유효하면 인증된 상태로 처리하여 요청 수행
+
+> ProviderManager는 여러 AuthenticationManager 목록을 가지고 있으며, 객체 전달받으면 순차적으로 각 AuthenticationProvider가 토큰 처리할 수 있는지 확인함 (예를 들어, DaoAuthenticationProvider는 UsernamePasswordAuthenticationToken 처리할 수 있는 AuthenticationProvider)
+
+* JWT는 stateless 인증 방식 (사용자가 인증된 후 서버와의 통신을 위한 인증 수단)
+* 사용자가 처음 로그인 할 때는 DB에서 사용자 정보 조회해야 하므로 DaoAuthentication 사용되어 DB 기반 인증 처리
+* JwtAuthenticationProvider는 JWT 기반으로 인증 => UsernamePasswordAuthenticationToken 대신 JWT 토큰에서 사용자 정보 추출하여 인증 !! (DB 조회 X, 토큰 자체에 포함된 정보로 인증)
+
